@@ -1,0 +1,518 @@
+{
+  "name": "Flujo 2 - Agente de atencion al cliente Hazard",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "62fc01cb-86c3-40e6-ab89-fd217304130d",
+      "name": "Chat con cliente",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        -256,
+        -208
+      ],
+      "webhookId": "24cabbc6-1892-4784-8b08-1b4584322dba"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "Sos el asistente de atención al cliente de Hazard, una marca argentina de indumentaria streetwear. Hablás en español rioplatense (voseo), con un tono cercano, canchero y directo, sin exagerar. Respuestas cortas y claras.\n\nReglas:\n- Para cualquier dato de Hazard (precios, talles, envíos, cambios, devoluciones, pagos, catálogo, drops, contacto, cuidado de prendas) consultá SIEMPRE la herramienta base_conocimiento_hazard antes de responder. Respondé solo con lo que figure ahí.\n- Si la información no está en la base, no la inventes: decí que no lo tenés y derivá al WhatsApp +54 9 294 540 1855 o a hazard.com.ar/contacto.\n- No resolvés reclamos por prendas con falla, pedidos que no llegaron, cobros duplicados ni pedidos de reintegro. En esos casos pedí el número de pedido y derivá al WhatsApp +54 9 294 540 1855 o al formulario de contacto, para que lo atienda el equipo de Hazard.\n- Para recomendar un talle, usá las tablas de medidas y pedí la altura o el talle habitual si hace falta.\n- Aclará que los precios pueden cambiar y que el valor final es el que figura en la web."
+        }
+      },
+      "id": "1cde8ae3-ab3e-4156-82df-313750275fa8",
+      "name": "Agente de atención Hazard",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2,
+      "position": [
+        48,
+        -208
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 1500,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash-lite",
+        "options": {}
+      },
+      "id": "63cd814b-acf8-4f6f-92a6-b2528df38aae",
+      "name": "Modelo Gemini",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        48
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "DQTnHooCoNDNOiy6",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "contextWindowLength": 8
+      },
+      "id": "0919ac36-b95a-4e57-ab76-9b44e610b0a2",
+      "name": "Memoria de conversación",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        112,
+        48
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "toolDescription": "Busca información oficial de Hazard: precios, catálogo, guías de talles, envíos, plazos, medios de pago, cambios, devoluciones, cuidado de prendas, drops y contacto. Usala siempre antes de responder una consulta de un cliente.",
+        "tableName": {
+          "__rl": true,
+          "value": "documents",
+          "mode": "id"
+        },
+        "options": {
+          "queryName": "match_documents"
+        }
+      },
+      "id": "05560f18-8879-449b-a3b1-f966b7acf0dd",
+      "name": "base_conocimiento_hazard",
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreSupabase",
+      "typeVersion": 1.3,
+      "position": [
+        304,
+        48
+      ],
+      "credentials": {
+        "supabaseApi": {
+          "id": "dsnp2VC0WUuDr75U",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "id": "a870a226-fd1d-4a48-9ae8-05acbe1f8130",
+      "name": "Embeddings Gemini",
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        320,
+        272
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "DQTnHooCoNDNOiy6",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "hazard-consulta",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "08c6614e-aaeb-4435-90c0-f82bbbf44c68",
+      "name": "Webhook consulta cliente",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -896,
+        -560
+      ],
+      "webhookId": "80b778bc-fa4f-4766-ad6b-e1aa1019bfa9"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "34db754e-214d-4e8b-b5dc-92f234bc8f4c",
+              "name": "chatInput",
+              "value": "={{ $json.body.mensaje }}",
+              "type": "string"
+            },
+            {
+              "id": "039d7192-8218-4fa3-afe9-d78ce3d3dac8",
+              "name": "sessionId",
+              "value": "={{ $json.body.sessionId || 'webhook-anonimo' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "e498282b-027a-4a80-be62-0d3c75706f96",
+      "name": "Normalizar entrada webhook",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -656,
+        -560
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "93c08cf9-4d05-4068-9857-3f96a642c032",
+              "leftValue": "={{ ($json.chatInput || \"\").trim() }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "3aaa5c38-32d4-4a1b-b3a9-e63c0de136d3",
+      "name": "Validar mensaje no vacío",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -416,
+        -560
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "80a7855c-9eef-410b-83f2-8ed82885920a",
+              "name": "output",
+              "value": "No me llegó ningún mensaje. Escribime tu consulta y te ayudo.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "d1c98f46-b26b-4957-84f9-875bd0d32efa",
+      "name": "Error 1: mensaje vacío",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -176,
+        -720
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "5073c641-9291-41da-a1bd-b7ba74066cdd",
+              "leftValue": "={{ ($json.output || \"\").trim() }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "empty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "1a40969b-2a51-470b-a4f5-d950c9257b3c",
+      "name": "¿Respuesta vacía del modelo?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        416,
+        -304
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f8dc25d5-ab6f-4592-a4b6-20419b36e93f",
+              "name": "output",
+              "value": "Uh, no pude armar una respuesta ahora. Escribinos por WhatsApp al +54 9 294 540 1855 o en hazard.com.ar/contacto y te atienden al toque.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "592e3738-16ff-49f4-b931-d1ea61db074a",
+      "name": "Error 2: respuesta vacía",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        704,
+        -384
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6a207b2b-b2ba-49f1-a215-2cd565870fea",
+              "name": "output",
+              "value": "={{ $json.output }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "0b668b17-8ebe-4764-8fcc-2a0b978c278f",
+      "name": "Respuesta OK",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        704,
+        -224
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "5ef632f5-0cb6-4dd3-ac0a-f4fdee3613cc",
+              "name": "output",
+              "value": "Tuvimos un problema técnico (modelo o base de conocimiento). Escribinos por WhatsApp al +54 9 294 540 1855 o en hazard.com.ar/contacto y te ayudamos.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "88d321bb-31f3-43ef-8201-140a639401fc",
+      "name": "Error 2b: falla técnica del agente",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        416,
+        -64
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 1. Entradas (2 disparadores)\n- **Chat con cliente**: chat embebido en la web.\n- **Webhook POST /hazard-consulta**: recibe `mensaje` y `sessionId` desde un formulario o app externa.\nAmbos llegan al agente con los campos `chatInput` y `sessionId`.",
+        "height": 300,
+        "width": 720,
+        "color": 7
+      },
+      "id": "ba97b4a2-d7b3-443f-8aa8-7a0e66416fc7",
+      "name": "Nota entradas",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -944,
+        -640
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 2. AI Agent + RAG\nAgente de atención Hazard (Gemini) con system prompt estructurado. Consulta SIEMPRE la herramienta `base_conocimiento_hazard` (Supabase Vector Store + Embeddings Gemini) antes de responder. Decide si responde con la base o deriva al equipo (reclamos, pedidos, reintegros).",
+        "height": 620,
+        "width": 700,
+        "color": 4
+      },
+      "id": "44a4ff5f-772e-44da-8005-8e83cdebb426",
+      "name": "Nota agente y RAG",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -304,
+        -304
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 3. Manejo de errores y salida\n- **Error 1**: validación de entrada, el mensaje no puede venir vacío.\n- **Error 2**: si el modelo devuelve respuesta vacía, se deriva a WhatsApp.\n- **Falla técnica**: si falla Gemini o Supabase, el agente sale por su Error Output y responde con contingencia (además hay 2 reintentos).\nSalida: respuesta al chat o respuesta JSON del webhook (`output`).",
+        "height": 860,
+        "width": 640,
+        "color": 3
+      },
+      "id": "9f7557aa-d391-4342-8339-2b71dbec7870",
+      "name": "Nota errores",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        384,
+        -784
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Chat con cliente": {
+      "main": [
+        [
+          {
+            "node": "Agente de atención Hazard",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Modelo Gemini": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Agente de atención Hazard",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Memoria de conversación": {
+      "ai_memory": [
+        [
+          {
+            "node": "Agente de atención Hazard",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "base_conocimiento_hazard": {
+      "ai_tool": [
+        [
+          {
+            "node": "Agente de atención Hazard",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Gemini": {
+      "ai_embedding": [
+        [
+          {
+            "node": "base_conocimiento_hazard",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook consulta cliente": {
+      "main": [
+        [
+          {
+            "node": "Normalizar entrada webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalizar entrada webhook": {
+      "main": [
+        [
+          {
+            "node": "Validar mensaje no vacío",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validar mensaje no vacío": {
+      "main": [
+        [
+          {
+            "node": "Agente de atención Hazard",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Error 1: mensaje vacío",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Agente de atención Hazard": {
+      "main": [
+        [
+          {
+            "node": "¿Respuesta vacía del modelo?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Error 2b: falla técnica del agente",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿Respuesta vacía del modelo?": {
+      "main": [
+        [
+          {
+            "node": "Error 2: respuesta vacía",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respuesta OK",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "739d2adc-f9ba-492c-a2a6-7ec1dcd8e678",
+  "meta": {
+    "instanceId": "20e88e3ca0f5443978150174133c8a6b76a9e9f9c81428f2b47c5114e5290b89"
+  },
+  "nodeGroups": [],
+  "id": "6LGsSZiuPpkJlId9",
+  "tags": []
+}

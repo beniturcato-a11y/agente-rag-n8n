@@ -1,0 +1,156 @@
+{
+  "name": "Flujo 1 - Carga base de conocimiento HazardMy workflow",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "dbd4c6f4-31aa-4718-bbc2-bdd9cec7e50d",
+      "name": "Ejecutar flujo",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -240,
+        -96
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const text = \"# Hazard - Base de conocimiento para atención al cliente\\n\\n## Sobre Hazard\\n\\nHazard es una marca argentina de indumentaria streetwear, independiente. Su lema es \\\"For people who take risks\\\" (para personas que toman riesgos). Las prendas se fabrican en Argentina, con talleres locales, en producción limitada y con estampa en serigrafía. La tienda online es hazard.com.ar. La marca también hace pop ups en Buenos Aires, que se anuncian en Instagram (@hazardstudios__).\\n\\n---\\n\\n## Cómo comprar y medios de pago\\n\\nComprás directo en hazard.com.ar: elegís prenda, talle y color, la sumás al carrito y finalizás la compra.\\n\\nMedios de pago:\\n- Transferencia bancaria: 10% de descuento sobre el precio de lista.\\n- Tarjeta de crédito: 3 cuotas sin interés en buzos, hoodies y chombas (productos de $65.000 o más). 2 cuotas sin interés en remeras.\\n- Primera compra: 10% de descuento con el código PRIMERHZD.\\n\\nEjemplo de precios de lista: remeras entre $45.000 y $58.000, buzo airlines $75.000, hoodies YOUTH $85.000, chomba \\\"un peso argentino\\\" $65.000. Los precios pueden cambiar; el valor final siempre es el que figura en la web al momento de comprar.\\n\\n---\\n\\n## Envíos\\n\\nSe envía a todo el país por Correo Argentino y Andreani. El costo y el plazo exacto se calculan en el carrito ingresando tu código postal.\\n\\nPlazos estimados una vez despachado el pedido:\\n- CABA y GBA: 2 a 4 días hábiles.\\n- Interior del país: 4 a 8 días hábiles.\\n\\nLos pedidos se despachan dentro de las 48 horas hábiles de acreditado el pago. Cuando sale tu pedido te mandamos por mail el código de seguimiento.\\n\\nEnvío gratis en compras desde $120.000.\\n\\nRetiro sin costo en Buenos Aires: se coordina por WhatsApp (+54 9 294 540 1855), o podés retirar en nuestros pop ups.\\n\\n---\\n\\n## Cambios\\n\\nPodés cambiar tu prenda dentro de los 10 días corridos desde que la recibís.\\n\\nCondiciones:\\n- Tenés que presentar el ticket o comprobante de compra.\\n- La prenda tiene que estar en perfecto estado: sin uso, sin lavar, con todas las etiquetas y el empaque original.\\n\\nEl cambio puede ser por:\\n- Otro talle o color del mismo modelo (sujeto a stock).\\n- Otro producto de igual o mayor valor, abonando la diferencia.\\n\\nCómo se hace: escribinos por WhatsApp o por el formulario de contacto de la web, contando el motivo del cambio y mandando fotos del producto.\\n\\nCosto del envío: el envío del cambio corre por cuenta del cliente, salvo que haya habido un error de envío o una falla de fábrica.\\n\\n---\\n\\n## Devoluciones y botón de arrepentimiento\\n\\nDevolución por falla: si la prenda llegó con una falla de fabricación o un defecto de origen, la devolvemos o la cambiamos sin costo para vos, incluido el envío.\\n\\nArrepentimiento en compras online: de acuerdo con el artículo 34 de la Ley 24.240 de Defensa del Consumidor, podés arrepentirte de tu compra online dentro de los 10 días corridos desde que recibís el producto. La prenda tiene que estar sin uso y con sus etiquetas. Podés iniciar el trámite desde el botón de arrepentimiento que está al pie de la web.\\n\\nEl reintegro se hace por el mismo medio de pago que usaste, una vez que recibimos y verificamos el producto.\\n\\n---\\n\\n## Guía de talles: remeras manga corta (caos plomo, caos azul, soundtrack, afterlife)\\n\\nTalles 1 a 3. Medidas en centímetros, la prenda tendida.\\n\\n| Talle | Pecho | Largo | Manga |\\n|---|---|---|---|\\n| 1 | 61 | 63 | 26 |\\n| 2 | 65 | 72 | 29 |\\n| 3 | 69 | 75 | 30 |\\n\\nLos modelos miden entre 1,84 m y 1,85 m y usan talle 3 (en algunos casos talle 4 en otros modelos). Si estás entre dos talles, elegí el más grande para un calce más suelto.\\n\\n---\\n\\n## Guía de talles: remera caos washed y remera trip negra\\n\\nTalles 1 a 4. Medidas en centímetros.\\n\\n| Talle | Pecho | Largo | Manga |\\n|---|---|---|---|\\n| 1 | 61 | 66 | 27 |\\n| 2 | 62 | 67 | 28 |\\n| 3 | 65 | 69 | 29 |\\n| 4 | 68 | 72 | 29 |\\n\\n---\\n\\n## Guía de talles: remera airlines (manga larga)\\n\\nTalles 1 a 4. Medidas en centímetros.\\n\\n| Talle | Ancho | Largo | Manga |\\n|---|---|---|---|\\n| 1 | 57 | 63 | 52 |\\n| 2 | 59 | 65 | 54 |\\n| 3 | 62 | 68 | 56 |\\n| 4 | 65 | 71 | 58 |\\n\\nEl modelo mide 1,85 m y usa talle 4.\\n\\n---\\n\\n## Guía de talles: buzo airlines\\n\\nTalles 1 a 3. Corte boxy fit (calce amplio). Medidas en centímetros.\\n\\n| Talle | Pecho | Largo | Manga |\\n|---|---|---|---|\\n| 1 | 62 | 54 | 60 |\\n| 2 | 65 | 56 | 63 |\\n| 3 | 68 | 58 | 66 |\\n\\nEl modelo mide 1,85 m y usa talle 3.\\n\\n---\\n\\n## Guía de talles: hoodies YOUTH\\n\\nTalles 1 a 4. Corte boxy fit (calce amplio). Medidas en centímetros.\\n\\n| Talle | Ancho | Largo | Manga |\\n|---|---|---|---|\\n| 1 | 68 | 60 | 52 |\\n| 2 | 70 | 62 | 54 |\\n| 3 | 72 | 64 | 56 |\\n| 4 | 74 | 66 | 58 |\\n\\nEl modelo mide 1,75 m y usa talle 3.\\n\\n---\\n\\n## Guía de talles: chomba \\\"un peso argentino\\\"\\n\\nTalles 1 a 4. Medidas en centímetros.\\n\\n| Talle | Pecho | Largo | Manga |\\n|---|---|---|---|\\n| 1 | 64 | 63 | 42 |\\n| 2 | 66 | 65 | 44 |\\n| 3 | 68 | 67 | 45 |\\n| 4 | 70 | 69 | 46 |\\n\\nEl modelo mide 1,74 m y usa talle 3.\\n\\n---\\n\\n## Cómo elegir tu talle\\n\\nLas medidas de las tablas son de la prenda tendida, en centímetros. Para elegir, medí una prenda tuya que te quede como te gusta y compará con la tabla. Los buzos y hoodies tienen corte boxy fit, que es amplio por diseño: si los querés más ajustados, pedí un talle menos. Si dudás, escribinos por WhatsApp con tu altura y el talle que usás habitualmente y te recomendamos uno.\\n\\n---\\n\\n## Cuidado de las prendas\\n\\nLo más importante: usala mucho. Después:\\n- Lavá del revés y con agua fría.\\n- Sin lavandina ni secarropas.\\n- Secá a la sombra.\\n- No planches la estampa.\\n\\nLas estampas son en serigrafía y las prendas con teñido o desgaste (washed) pueden tener pequeñas variaciones de color: es parte del proceso y hace que cada prenda sea única.\\n\\n---\\n\\n## Catálogo: remeras\\n\\n- Remera caos (plomo, washed y azul): $48.000. Jersey de algodón 100%. La versión plomo tiene teñido y suavizado artesanal, por lo que cada prenda puede tener variaciones únicas de color. La washed es de algodón pesado 16/1 con desgaste y suavizado industrial. La azul tiene desgaste y suavizado industrial.\\n- Remera soundtrack: $45.000. Jersey 20/1, algodón 100%, suavizado industrial.\\n- Remera airlines: $58.000. Manga larga, jersey 20/1, algodón 100%. Es parte del drop Hazard Airlines.\\n- Remera afterlife: $45.000. Algodón 100% 20/1.\\n- Remera trip negra: $45.000. Algodón 100% 20/1.\\n\\nTodas con estampa en serigrafía.\\n\\n---\\n\\n## Catálogo: buzos, hoodies y chomba\\n\\n- Buzo airlines: $75.000. Frisa de algodón, boxy fit. Parte del drop Hazard Airlines.\\n- Hoodie YOUTH (negro, gris/verde y gris/cemento): $85.000. Frisa de algodón premium, boxy fit.\\n- Chomba \\\"un peso argentino\\\": $65.000. Piqué 100% algodón. La chomba más fachera de Argentina.\\n\\n---\\n\\n## Drops y stock\\n\\nTrabajamos en producción limitada, por drops. El drop actual es Hazard Airlines. Cuando un talle o color se agota, no siempre se repone, porque cada tirada es corta. Para enterarte de nuevos lanzamientos y pop ups, seguinos en Instagram (@hazardstudios__) y suscribite al newsletter de la web.\\n\\n---\\n\\n## Contacto\\n\\n- WhatsApp: +54 9 294 540 1855\\n- Formulario de contacto: hazard.com.ar/contacto\\n- Instagram: @hazardstudios__\\n- Horario de atención: lunes a viernes de 10 a 18 h. Respondemos dentro de las 24 horas hábiles.\\n\\n---\\n\\n## Cuándo derivar a una persona\\n\\nEl agente no resuelve reclamos por prendas con falla, pedidos que no llegaron, cobros duplicados ni pedidos de reintegro. En esos casos tiene que pedir el número de pedido y derivar al WhatsApp +54 9 294 540 1855 o al formulario de contacto, para que lo atienda el equipo de Hazard.\\n\";\nconst partes = text.split(/\\n(?=## )/);\nreturn partes\n  .map(p => p.replace(/\\n---\\s*$/,'').trim())\n  .filter(p => p.length > 0)\n  .map(p => {\n    const m = p.match(/^#+\\s*(.+)$/m);\n    return { json: { text: p, seccion: m ? m[1].trim() : 'General' } };\n  });"
+      },
+      "id": "8ce80e6b-f77f-4f1e-bc8a-b44bb1a19607",
+      "name": "Base de conocimiento Hazard",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        16,
+        -96
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "tableName": {
+          "__rl": true,
+          "value": "documents",
+          "mode": "id"
+        },
+        "options": {
+          "queryName": "match_documents"
+        }
+      },
+      "id": "3d5b4a1c-37a3-4cb6-99a4-30f2d540838d",
+      "name": "Guardar en Supabase",
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreSupabase",
+      "typeVersion": 1.3,
+      "position": [
+        304,
+        -96
+      ],
+      "credentials": {
+        "supabaseApi": {
+          "id": "dsnp2VC0WUuDr75U",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "id": "e1d7b609-e557-417c-8228-fa370959092c",
+      "name": "Embeddings Gemini",
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        240,
+        144
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "DQTnHooCoNDNOiy6",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonMode": "expressionData",
+        "jsonData": "={{ $json.text }}",
+        "options": {
+          "metadata": {
+            "metadataValues": [
+              {
+                "name": "seccion",
+                "value": "={{ $json.seccion }}"
+              }
+            ]
+          }
+        }
+      },
+      "id": "8e85ee79-54ff-4c64-9240-ac5e33a9d552",
+      "name": "Cargar documento",
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1.1,
+      "position": [
+        416,
+        144
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Ejecutar flujo": {
+      "main": [
+        [
+          {
+            "node": "Base de conocimiento Hazard",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Base de conocimiento Hazard": {
+      "main": [
+        [
+          {
+            "node": "Guardar en Supabase",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Gemini": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Guardar en Supabase",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cargar documento": {
+      "ai_document": [
+        [
+          {
+            "node": "Guardar en Supabase",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "af286f48-779e-4717-a2c6-638f69a0ddc3",
+  "meta": {
+    "instanceId": "20e88e3ca0f5443978150174133c8a6b76a9e9f9c81428f2b47c5114e5290b89"
+  },
+  "nodeGroups": [],
+  "id": "p1HFvdSilADwl1Pv",
+  "tags": []
+}
